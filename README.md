@@ -1,4 +1,4 @@
-# 🖼️ Chitra
+# <img src="docs/icon.png" width="40" alt=""> Chitra
 
 **A free desktop app that finds beautiful wallpapers and changes your wallpaper and lock screen automatically, every day.**
 
@@ -18,7 +18,7 @@
 - 📐 **Fits your screen:** cropped to its exact size and never enlarged
 - 🚫 **No repeats:** a used wallpaper returns only after all other matches have been used
 - ↩️ **Back and Forward:** return to any of the last 100 wallpapers
-- 🔍 **Filters:** type, tag, colour, SFW or NSFW, and lists such as random, top and latest. Each source shows only the
+- 🔍 **Filters:** type, tag, colour, SFW, Sketchy or NSFW, and lists such as random, top and latest. Each source shows only the
   filters it supports
 
 ## 💎 How Chitra keeps quality high

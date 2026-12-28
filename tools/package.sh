@@ -19,7 +19,8 @@ build() {
 
 mac_app() {
     local app="$work/$1/Chitra.app"
-    mkdir -p "$app/Contents/MacOS"
+    mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+    cp "$root/Assets/icon.icns" "$app/Contents/Resources/"
     cp "$work/$1/out/Chitra" "$app/Contents/MacOS/"
     cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -29,6 +30,7 @@ mac_app() {
   <key>CFBundleName</key><string>Chitra</string>
   <key>CFBundleIdentifier</key><string>dev.kochar.chitra</string>
   <key>CFBundleExecutable</key><string>Chitra</string>
+  <key>CFBundleIconFile</key><string>icon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${version%%-*}</string>
   <key>CFBundleVersion</key><string>${version%%-*}</string>

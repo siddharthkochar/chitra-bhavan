@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Chitra.MainWindow"
         Title="Chitra"
+        Icon="/Assets/icon.png"
         Width="1280" Height="780" MinWidth="960" MinHeight="520"
         WindowStartupLocation="CenterScreen">
   <Window.Styles>
@@ -50,8 +51,9 @@
             <TextBlock x:Name="RatingLabel" Classes="label" Text="Content" />
             <ComboBox x:Name="RatingBox" HorizontalAlignment="Stretch" AutomationProperties.Name="Content">
               <ComboBoxItem Content="SFW only" />
-              <ComboBoxItem Content="NSFW only" />
-              <ComboBoxItem Content="SFW and NSFW" />
+              <ComboBoxItem Content="Sketchy only" />
+              <ComboBoxItem Content="NSFW and Sketchy" />
+              <ComboBoxItem Content="SFW, Sketchy and NSFW" />
             </ComboBox>
 
             <TextBlock x:Name="KeyLabel" Classes="label" Text="API key" />

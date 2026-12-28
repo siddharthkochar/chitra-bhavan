@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14265e"/>
+      <stop offset=".45" stop-color="#4a4fb0"/>
+      <stop offset=".8" stop-color="#f08a8c"/>
+    </linearGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3e6"/>
+      <stop offset="1" stop-color="#ffb59b"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f86d6"/>
+      <stop offset="1" stop-color="#4b4a9c"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="64" y="64" width="896" height="896" rx="200"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <circle cx="716" cy="290" r="88" fill="#ffd98a"/>
+    <path d="M440 300 L40 860 H500 L410 640 L480 520 Z" fill="url(#lit)"/>
+    <path d="M440 300 L480 520 L410 640 L500 860 H860 Z" fill="url(#shade)"/>
+    <path d="M0 770 C220 660 380 720 540 780 S860 780 1024 640 V1024 H0 Z" fill="#101c48"/>
+  </g>
+</svg>

@@ -44,6 +44,7 @@ public interface IWallpaperSource
 public enum ContentRating
 {
     Sfw,
+    Sketchy,
     Nsfw,
     Both,
 }

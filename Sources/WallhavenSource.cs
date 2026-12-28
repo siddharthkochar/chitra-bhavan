@@ -122,7 +122,7 @@ public sealed class WallhavenSource : IWallpaperSource
     public bool HasRatings => true;
 
     public string? ApiKeyHint =>
-        "Only needed for NSFW. Without a key, NSFW shows only the mildly revealing images that the site calls Sketchy. "
+        "Only needed for NSFW. Sketchy, the site's name for mildly revealing images, works without a key. "
         + "Your key is on wallhaven.cc under Settings, Account.";
 
     public async IAsyncEnumerable<Wallpaper> ListAsync(
@@ -190,6 +190,7 @@ public sealed class WallhavenSource : IWallpaperSource
         var purity = filter.Rating switch
         {
             ContentRating.Sfw => "100",
+            ContentRating.Sketchy => "010",
             ContentRating.Nsfw => "0" + nsfw,
             _ => "1" + nsfw,
         };

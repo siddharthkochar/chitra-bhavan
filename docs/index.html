@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Chitra</title>
 <meta name="description" content="Chitra changes your wallpaper and lock screen automatically, every day.">
+<link rel="icon" type="image/png" href="icon.png">
 <style>
   :root { color-scheme: light dark; --bg: #f3f3f3; --card: #fff; --text: #1b1b1b; --soft: #5a5a5a; --line: #ddd; --blue: #0a6ebd; }
   @media (prefers-color-scheme: dark) { :root { --bg: #202020; --card: #2b2b2b; --text: #f5f5f5; --soft: #b9b9b9; --line: #444; --blue: #0a6ebd; } }
@@ -14,6 +15,7 @@
   h2 { margin: 0 0 6px; font-size: 1.25rem; }
   p { margin: 0 0 14px; }
   img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 16px 0 24px; }
+  .icon { width: 48px; margin: 0; border: 0; border-radius: 0; vertical-align: middle; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 14px; }
   .card.yours { border: 2px solid var(--blue); }
   .button { display: inline-block; margin: 0 8px 8px 0; padding: 10px 18px; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
@@ -23,25 +25,25 @@
 </head>
 <body>
 <main>
-  <h1>🖼️ Chitra</h1>
+  <h1><img class="icon" src="icon.png" width="48" height="48" alt=""> Chitra</h1>
   <p>Changes your wallpaper and lock screen automatically, every day. Free, and nothing to install.</p>
   <p id="message" role="status">Choose the file for your system.</p>
   <div id="cards">
     <section class="card" id="linux">
       <h2>🐧 Linux</h2>
-      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/latest/download/Chitra-linux-x64.tar.gz">Download for Linux</a></p>
+      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-linux-x64.tar.gz">Download for Linux</a></p>
       <p class="soft">Needs KDE Plasma 6 on a 64-bit Intel or AMD computer. Extract the file, then open Chitra.</p>
     </section>
     <section class="card" id="windows">
       <h2>🪟 Windows (beta)</h2>
-      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.1/Chitra-windows-x64.exe">Download for Windows</a></p>
+      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-windows-x64.exe">Download for Windows</a></p>
       <p class="soft">For Windows 10 and 11. If Windows shows a warning, choose <b>More info</b>, then <b>Run anyway</b>. The app is not signed.</p>
     </section>
     <section class="card" id="mac">
       <h2>🍎 macOS (beta)</h2>
       <p>
-        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.1/Chitra-mac-apple-silicon.zip">Apple chip (M1 or newer)</a>
-        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.1/Chitra-mac-intel.zip">Intel chip</a>
+        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-apple-silicon.zip">Apple chip (M1 or newer)</a>
+        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-intel.zip">Intel chip</a>
       </p>
       <p class="soft">Not tested on a Mac yet. It changes the wallpaper only. Move Chitra to Applications before opening it. If macOS blocks it, open System Settings, Privacy &amp; Security, and choose <b>Open Anyway</b>.</p>
     </section>
