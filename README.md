@@ -3,7 +3,7 @@
 **A free desktop app that finds beautiful wallpapers and changes your wallpaper and lock screen automatically, every day.**
 
 <p align="center">
-<a href="https://siddharthkochar.github.io/chitra-bhavan/"><img src="https://img.shields.io/badge/⬇️_Download_Chitra-0a7bc2?style=for-the-badge" alt="Download Chitra" height="42"></a>
+<a href="https://siddharthkochar.github.io/chitra-bhavan/"><img src="docs/download-button.svg" width="560" alt="Download Chitra, free for Linux, Windows and Mac"></a>
 </p>
 
 | ☀️ Light | 🌙 Dark |
