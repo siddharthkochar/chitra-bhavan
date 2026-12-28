@@ -1,6 +1,9 @@
 # <img src="docs/icon.png" width="40" alt=""> Chitra
 
-**A free desktop app that finds beautiful wallpapers and changes your wallpaper and lock screen automatically, every day.**
+**High-quality wallpapers only, new on your desktop and lock screen every day.**
+
+Chitra is a free desktop app that checks every wallpaper before you see it. It must be sharp on your screen, have the
+right shape and come from a good source. It is never stretched, and it is saved without losing detail.
 
 <p align="center">
 <a href="https://siddharthkochar.github.io/chitra-bhavan/"><img src="docs/download-button.svg" width="270" alt="Download Chitra"></a>
@@ -10,18 +13,7 @@
 |---|---|
 | ![Chitra in light colours](docs/light.png) | ![Chitra in dark colours](docs/dark.png) |
 
-## ✨ Features
-
-- 🎲 **Random wallpapers:** one click shows a new one
-- 📅 **Automatic change:** every day, or any number of hours or days, also when the app is closed
-- 🔒 **Wallpaper, lock screen or both**
-- 📐 **Fits your screen:** cropped to its exact size and never enlarged
-- 🚫 **No repeats:** a used wallpaper returns only after all other matches have been used
-- ↩️ **Back and Forward:** return to any of the last 100 wallpapers
-- 🔍 **Filters:** type, tag, colour, SFW, Sketchy or NSFW, and lists such as random, top and latest. Each source shows only the
-  filters it supports
-
-## 💎 How Chitra keeps quality high
+## 💎 High quality, every time
 
 Every wallpaper has to pass these checks before you see it:
 
@@ -44,6 +36,18 @@ screen size and saved as PNG, which loses no detail. Its size is checked once mo
 **Does it work?** We measured fine detail in random Wallhaven images. Without these checks, 14 of 20 had good detail.
 With them, 37 of 40 did. No automatic check is perfect, so a weaker image can still appear now and then. If it does,
 click **New random**.
+
+## ✨ Features
+
+- 💎 **High quality only:** sharp on your screen, never blurry from stretching
+- 🎲 **Random wallpapers:** one click shows a new one
+- 📅 **Automatic change:** every day, or any number of hours or days, also when the app is closed
+- 🔒 **Wallpaper, lock screen or both**
+- 📐 **Fits your screen:** cropped to its exact size
+- 🚫 **No repeats:** a used wallpaper returns only after all other matches have been used
+- ↩️ **Back and Forward:** return to any of the last 100 wallpapers
+- 🔍 **Filters:** type, tag, colour, SFW, Sketchy or NSFW, and lists such as random, top and latest. Each source shows only the
+  filters it supports
 
 ## 💻 Supported systems
 
