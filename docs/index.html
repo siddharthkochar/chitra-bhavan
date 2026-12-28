@@ -3,54 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Chitra</title>
-<meta name="description" content="Chitra changes your wallpaper and lock screen automatically, every day.">
+<title>Chitra: high-quality wallpapers, new every day</title>
+<meta name="description" content="A free desktop app that puts a new high-quality wallpaper on your desktop and lock screen every day. For Linux, Windows and Mac.">
+<meta property="og:title" content="Chitra: high-quality wallpapers, new every day">
+<meta property="og:description" content="A free desktop app. Every wallpaper is checked before you see it.">
+<meta property="og:image" content="https://siddharthkochar.github.io/chitra-bhavan/dark.png">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  :root { color-scheme: light dark; --bg: #f3f3f3; --card: #fff; --text: #1b1b1b; --soft: #5a5a5a; --line: #ddd; --blue: #0a6ebd; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #202020; --card: #2b2b2b; --text: #f5f5f5; --soft: #b9b9b9; --line: #444; --blue: #0a6ebd; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
-  h1 { margin: 0 0 8px; font-size: 2.2rem; }
-  h2 { margin: 0 0 6px; font-size: 1.25rem; }
-  p { margin: 0 0 14px; }
-  img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 16px 0 24px; }
-  .icon { width: 48px; margin: 0; border: 0; border-radius: 0; vertical-align: middle; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 14px; }
-  .card.yours { border: 2px solid var(--blue); }
-  .button { display: inline-block; margin: 0 8px 8px 0; padding: 10px 18px; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
-  .soft { color: var(--soft); font-size: .92rem; margin: 0; }
-  a { color: inherit; }
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f6fb; --panel: #fff; --text: #1a1c33; --soft: #5b5e7a; --line: #dedce9; --accent: #4a4fb0; --track: #e4e2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1226; --panel: #181c36; --text: #f1f0f8; --soft: #a9acc8; --line: #2b3052; --accent: #a5a9f5; --track: #2b3052; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 Inter, "Segoe UI", system-ui, sans-serif; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; }
+  h2 { scroll-margin-top: 40px; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+  h3 { font-size: 1.08rem; line-height: 1.35; }
+  .soft { color: var(--soft); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid #ffb59b; outline-offset: 3px; border-radius: 6px; }
+
+  /* The sky and the ridge come from the app icon. */
+  .hero { position: relative; color: #fff; background: linear-gradient(#121b45, #33388a 48%, #8a6bb0 74%, #eb9a94 92%); }
+  .ridge { position: absolute; inset: auto 0 -1px; width: 100%; height: 190px; display: block; }
+  .ridge .far { fill: #4b4a9c; opacity: .55; }
+  .ridge .near { fill: var(--bg); }
+  .hero .wrap { position: relative; z-index: 1; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1.1rem; }
+  nav a { color: #fff; }
+  .intro { max-width: 720px; margin: 56px auto 48px; text-align: center; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); font-weight: 700; }
+  .intro p { text-wrap: balance; margin: 18px auto 30px; max-width: 540px; font-size: 1.14rem; color: #dcdcf5; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 22px; border-radius: 999px; background: #4a4fb0; color: #fff; font-weight: 600; text-decoration: none; transition: background .15s; }
+  .button:hover { background: #3b409b; }
+  .button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero .button { min-height: 54px; padding: 12px 28px; background: #fff; color: #23286b; }
+  .hero .button:hover { background: #ffe9dc; }
+  .intro .also { margin: 14px 0 0; font-size: .95rem; max-width: none; }
+  .shot img { display: block; width: min(960px, 100%); height: auto; margin-inline: auto; border-radius: 12px; box-shadow: 0 30px 70px -20px rgb(8 10 40 / .6); }
+
+  section { padding: 88px 0 0; }
+  .quality { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .quality h2 + p { margin-top: 14px; }
+  .checks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 18px; }
+  .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .checks svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .measure { margin-top: 22px; }
+  .measure div:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .measure b { font-size: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 12px; margin-top: 6px; border-radius: 6px; background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: #8f86d6; }
+  .bar.with i { background: #ef8f7c; }
+  .panel .note { margin-top: 22px; font-size: .92rem; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: 34px; }
+  .features p { margin-top: 4px; }
+
+  #message { margin-top: 10px; }
+  #cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .card { display: flex; flex-direction: column; gap: 12px; }
+  .card.yours { border: 2px solid var(--accent); padding: 27px; }
+  .card .button { width: 100%; }
+  .card .soft { font-size: .94rem; }
+  .tag { margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: var(--track); font-size: .78rem; font-weight: 600; }
+
+  footer { margin-top: 88px; padding: 26px 0 40px; border-top: 1px solid var(--line); font-size: .94rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; }
+
+  @media (max-width: 820px) {
+    .quality, .features, #cards { grid-template-columns: 1fr; }
+    .quality { gap: 36px; }
+    .features { gap: 22px; }
+    section { padding-top: 64px; }
+    .intro { margin: 32px auto 36px; }
+    .ridge { height: 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1><img class="icon" src="icon.png" width="48" height="48" alt=""> Chitra</h1>
-  <p>Changes your wallpaper and lock screen automatically, every day. Free, and nothing to install.</p>
-  <p id="message" role="status">Choose the file for your system.</p>
-  <div id="cards">
-    <section class="card" id="linux">
-      <h2>🐧 Linux</h2>
-      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-linux-x64.tar.gz">Download for Linux</a></p>
-      <p class="soft">Needs KDE Plasma 6 on a 64-bit Intel or AMD computer. Extract the file, then open Chitra.</p>
-    </section>
-    <section class="card" id="windows">
-      <h2>🪟 Windows (beta)</h2>
-      <p><a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-windows-x64.exe">Download for Windows</a></p>
-      <p class="soft">For Windows 10 and 11. If Windows shows a warning, choose <b>More info</b>, then <b>Run anyway</b>. The app is not signed.</p>
-    </section>
-    <section class="card" id="mac">
-      <h2>🍎 macOS (beta)</h2>
-      <p>
-        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-apple-silicon.zip">Apple chip (M1 or newer)</a>
-        <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-intel.zip">Intel chip</a>
-      </p>
-      <p class="soft">Not tested on a Mac yet. It changes the wallpaper only. Move Chitra to Applications before opening it. If macOS blocks it, open System Settings, Privacy &amp; Security, and choose <b>Open Anyway</b>.</p>
-    </section>
+<header class="hero">
+  <svg class="ridge" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 120 L180 50 L330 105 L560 15 L760 100 L980 35 L1180 110 L1330 60 L1440 95 V190 H0 Z"/>
+    <path class="near" d="M0 130 C260 70 480 110 720 140 S1200 150 1440 90 V190 H0 Z"/>
+  </svg>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <span class="brand"><img src="icon.png" width="36" height="36" alt=""> Chitra</span>
+      <a href="https://github.com/siddharthkochar/chitra-bhavan">GitHub</a>
+    </nav>
+    <div class="intro">
+      <h1>A beautiful new wallpaper every day</h1>
+      <p>Chitra changes your desktop and lock screen for you, and shows only high-quality wallpapers that are sharp on your screen.</p>
+      <a class="button" id="main-button" href="#systems">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>
+        <span>Download Chitra</span>
+      </a>
+      <p class="also" id="also">Free for Linux, Windows and Mac</p>
+    </div>
+    <div class="shot">
+      <picture>
+        <source srcset="dark.png" media="(prefers-color-scheme: dark)">
+        <img src="light.png" width="1280" height="780" alt="The Chitra window: filters on the left and a snowy mountain under the Milky Way on the right">
+      </picture>
+    </div>
   </div>
-  <img src="light.png" width="1280" height="780" alt="The Chitra window: filters on the left and a mountain wallpaper on the right">
-  <p class="soft"><a href="https://github.com/siddharthkochar/chitra-bhavan">Source code on GitHub</a></p>
+</header>
+
+<main>
+  <section>
+    <div class="wrap quality">
+      <div>
+        <h2>Every wallpaper is checked before you see it</h2>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>Sharp on your screen</h3><p class="soft">The original is at least as large as your screen, so it is never stretched.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>The right shape</h3><p class="soft">Images that would lose more than 30% when cropped to your screen are skipped.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>From good sources</h3><p class="soft">Wallhalla is chosen by hand. From Wallhaven, only 4K or larger images that people liked are used.</p></div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Wallhaven images with good fine detail</h3>
+        <div class="measure"><div><span>Without the checks</span><b>14 of 20</b></div><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="measure"><div><span>With the checks</span><b>37 of 40</b></div><div class="bar with"><i style="width:92.500%"></i></div></div>
+        <p class="note soft">Our own test on random images. A weaker one can still appear now and then; click New random to replace it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Set it once, or choose each one</h2>
+      <div class="features">
+        <div><h3>Changes by itself</h3><p class="soft">Every day, or any number of hours or days, even when the app is closed.</p></div>
+        <div><h3>Desktop, lock screen or both</h3><p class="soft">Cropped to the exact size of your screen. On a Mac, desktop only.</p></div>
+        <div><h3>Your taste</h3><p class="soft">Filter by type, tag and colour, from night skies to minimalist.</p></div>
+        <div><h3>No repeats</h3><p class="soft">A used wallpaper returns only after all other matches have been used.</p></div>
+        <div><h3>Go back</h3><p class="soft">Return to any of the last 100 wallpapers.</p></div>
+        <div><h3>Nothing to install</h3><p class="soft">Free, with the code on GitHub. Put the app in a folder and open it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2 id="systems">Download Chitra</h2>
+      <p id="message" class="soft" role="status">Choose the file for your system.</p>
+      <div id="cards">
+        <div class="card panel" id="linux">
+          <h3>Linux</h3>
+          <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-linux-x64.tar.gz">Download for Linux</a>
+          <p class="soft">Needs KDE Plasma 6 on a 64-bit Intel or AMD computer. Extract the file, then open Chitra.</p>
+        </div>
+        <div class="card panel" id="windows">
+          <h3>Windows <span class="tag">Beta</span></h3>
+          <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-windows-x64.exe">Download for Windows</a>
+          <p class="soft">For Windows 10 and 11. If Windows shows a warning, choose <b>More info</b>, then <b>Run anyway</b>. The app is not signed.</p>
+        </div>
+        <div class="card panel" id="mac">
+          <h3>macOS <span class="tag">Beta</span></h3>
+          <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-apple-silicon.zip">Apple chip (M1 or newer)</a>
+          <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-intel.zip">Intel chip</a>
+          <p class="soft">Not tested on a Mac yet. Move Chitra to Applications before opening it. If macOS blocks it, open System Settings, Privacy &amp; Security, and choose <b>Open Anyway</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap soft">
+    <span>Wallpapers belong to their creators. Chitra is not connected to Wallhalla or Wallhaven.</span>
+    <a href="https://github.com/siddharthkochar/chitra-bhavan">Source code on GitHub</a>
+  </div>
+</footer>
 <script>
   const agent = navigator.userAgent;
   const mobile = /Android|iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
@@ -58,6 +191,7 @@
   const message = document.getElementById('message');
   if (mobile) {
     message.textContent = 'Chitra is for computers. Open this page on your computer to download it.';
+    document.getElementById('also').textContent = 'For Linux, Windows and Mac computers';
   } else if (system) {
     const card = document.getElementById(system);
     card.classList.add('yours');
@@ -68,8 +202,17 @@
     } else if (/aarch64|armv/.test(agent)) {
       message.textContent = 'Your computer has an ARM chip, and there is no version for it yet.';
     } else {
-      message.textContent = 'Your download for ' + (system === 'windows' ? 'Windows' : 'Linux') + ' is starting. If it does not, use the button.';
-      location.href = card.querySelector('a.button').href;
+      const name = system === 'windows' ? 'Windows' : 'Linux';
+      const file = card.querySelector('a.button').href;
+      const button = document.getElementById('main-button');
+      button.href = file;
+      button.querySelector('span').textContent = 'Download for ' + name;
+      document.getElementById('also').innerHTML = 'Free. <a href="#systems">Other systems</a>';
+      // The README button links to #download, so the file starts at once for people who already chose to download.
+      if (location.hash === '#download') {
+        message.textContent = 'Your download for ' + name + ' is starting. If it does not, use the button.';
+        location.href = file;
+      }
     }
   }
 </script>

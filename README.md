@@ -6,7 +6,7 @@ Chitra is a free desktop app that checks every wallpaper before you see it. It m
 right shape and come from a good source. It is never stretched, and it is saved without losing detail.
 
 <p align="center">
-<a href="https://siddharthkochar.github.io/chitra-bhavan/"><img src="docs/download-button.svg" width="270" alt="Download Chitra"></a>
+<a href="https://siddharthkochar.github.io/chitra-bhavan/#download"><img src="docs/download-button.svg" width="270" alt="Download Chitra"></a>
 </p>
 
 | ☀️ Light | 🌙 Dark |
