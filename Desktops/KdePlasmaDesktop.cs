@@ -5,6 +5,8 @@ public sealed class KdePlasmaDesktop : IDesktop
 {
     private const string ImagePlugin = "org.kde.image";
 
+    public bool HasLockScreen => true;
+
     public Task SetWallpaperAsync(string imagePath) =>
         CommandRunner.RunAsync("plasma-apply-wallpaperimage", "--fill-mode", "preserveAspectCrop", imagePath);
 

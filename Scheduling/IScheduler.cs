@@ -15,5 +15,8 @@ public static class Scheduler
 {
     /// <summary>The scheduler of this system, or null when it is not supported yet.</summary>
     public static IScheduler? Current { get; } =
-        OperatingSystem.IsLinux() && Directory.Exists("/run/systemd/system") ? new SystemdScheduler() : null;
+        OperatingSystem.IsWindows() ? new WindowsScheduler()
+        : OperatingSystem.IsMacOS() ? new MacScheduler()
+        : Directory.Exists("/run/systemd/system") ? new SystemdScheduler()
+        : null;
 }

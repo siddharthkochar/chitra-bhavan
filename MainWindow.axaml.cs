@@ -32,6 +32,7 @@ public partial class MainWindow : Window
         ShowSourceSettings();
         RatingBox.SelectedIndex = (int)_settings.Rating;
         TargetBox.SelectedIndex = (int)_settings.Target;
+        TargetBox.IsVisible = Desktop.Current?.HasLockScreen != false;
         AutoBox.IsChecked = _settings.AutoChange && Scheduler.Current is not null;
         AutoBox.IsEnabled = Scheduler.Current is not null;
         IntervalBox.Value = _settings.IntervalCount;

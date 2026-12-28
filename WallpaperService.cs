@@ -53,6 +53,7 @@ public static class WallpaperService
         Wallpaper wallpaper, Target target, ScreenSize screen, CancellationToken token)
     {
         var desktop = Desktop.Current ?? throw new InvalidOperationException("This desktop is not supported yet.");
+        target = desktop.HasLockScreen ? target : Target.Wallpaper;
         var path = ImageStore.PathFor($"{wallpaper.Key}-{screen.Width}x{screen.Height}.png");
         if (!File.Exists(path))
         {

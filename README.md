@@ -1,64 +1,59 @@
-# 🏛️ Chitra Bhavan
+# 🖼️ Chitra
 
-## चित्र भवन, the house of pictures
-
-<p align="center"><img src="docs/chitra-bhavan.svg" alt="A gallery wall with three framed pictures under a row of arches" width="760"></p>
+**A free desktop app that finds beautiful wallpapers and changes your wallpaper and lock screen automatically, every day.**
 
 <p align="center">
-<img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
-<img src="https://img.shields.io/badge/UI-Avalonia-8B44AC" alt="Avalonia">
-<img src="https://img.shields.io/badge/Linux-KDE%20Plasma%206-1D99F3?logo=kde&logoColor=white" alt="KDE Plasma 6 on Linux">
+<a href="https://siddharthkochar.github.io/chitra-bhavan/"><img src="https://img.shields.io/badge/⬇️_Download_Chitra-0a7bc2?style=for-the-badge" alt="Download Chitra" height="42"></a>
 </p>
 
-## 📜 The story
-
-Imagine an old gallery with thousands of pictures. There are mountains in one hall and galaxies in the next. Down the
-corridor are neon cities, sleeping cats and a sunset nobody remembers painting.
-
-Nobody can see them all in one visit. So the gallery comes to you.
-
-Every day, just after midnight, one picture is taken from its hall, cut to the exact size of your wall and hung there
-before you wake up. Once a picture has had its day, it waits until all the others have had theirs.
-
-You can also walk through the halls yourself. Did you hurry past something beautiful? Turn around. It is still there.
-
-> **Chitra** (चित्र) means *picture*. **Bhavan** (भवन) means *a grand house*.
-> **Chitrā** (चित्रा) is also a bright star, looked after by Tvashta, the craftsman god who gives all things their form.
-
-The gallery is **Chitra Bhavan**. The app that opens its doors is **Chitra**.
-
-## 🖼️ What you can do inside
-
-| | |
+| ☀️ Light | 🌙 Dark |
 |---|---|
-| 🎲 **New random** | See another picture |
-| ⬅️ ➡️ **Back and Forward** | Return to any of the last 100, even after a restart |
-| 🖥️ 🔒 **Apply** | Hang it as wallpaper, lock screen or both |
-| 🌅 **Automatic change** | Every day by default, or any number of hours or days. Works with the app closed |
-| 🚫 **No repeats** | An applied picture returns only after every other match has been used |
-| 📐 **Fitted to your screen** | Cropped to its exact size, never enlarged |
+| ![Chitra in light colours](docs/light.png) | ![Chitra in dark colours](docs/dark.png) |
 
-## 🧭 Finding your hall
+## ✨ Features
 
-- 📋 **Lists:** random, hot, top, best or latest
-- 🎨 **Types:** abstract, anime, dark, nature, space and more
-- 🏷️ **Tags:** type any tag, or click one under the picture on screen
-- 🌈 **Colour** and 🔞 **SFW or NSFW**, where the source supports them
+- 🎲 **Random wallpapers:** one click shows a new one
+- 📅 **Automatic change:** every day, or any number of hours or days, also when the app is closed
+- 🔒 **Wallpaper, lock screen or both**
+- 📐 **Fits your screen:** cropped to its exact size and never enlarged
+- 🚫 **No repeats:** a used wallpaper returns only after all other matches have been used
+- ↩️ **Back and Forward:** return to any of the last 100 wallpapers
+- 🔍 **Filters:** type, tag, colour, SFW or NSFW, and lists such as random, top and latest. Each source shows only the
+  filters it supports
 
-Settings that a source does not support are hidden.
+## 💻 Supported systems
 
-## 🗺️ Where the pictures come from
+| System | Status | Wallpaper | Lock screen |
+|---|---|---|---|
+| 🐧 Linux with KDE Plasma 6 | ✅ Ready | ✅ | ✅ |
+| 🪟 Windows 10 and 11 | 🧪 Beta | ✅ | ✅ |
+| 🍎 macOS | 🧪 Beta, not tested on a Mac yet | ✅ | ❌ Not possible on macOS |
 
-| Source | Collection | Good to know |
+## ⬇️ Install
+
+There is nothing to install. [Download Chitra](https://siddharthkochar.github.io/chitra-bhavan/), put it in a folder
+where it can stay, and open it.
+
+- 🐧 **Linux:** extract the file first, then open `Chitra`.
+- 🪟 **Windows:** if Windows shows a blue warning, choose **More info**, then **Run anyway**. The app is not signed.
+- 🍎 **macOS:** move Chitra to **Applications** first. If macOS blocks it, open **System Settings**,
+  **Privacy & Security**, and choose **Open Anyway**.
+
+The daily change is on from the first start. To stop it, untick **Change automatically every**. If you move the app
+later, open it once so that the daily change can find it again.
+
+## 🌐 Wallpaper sources
+
+| Source | Wallpapers | Good to know |
 |---|---|---|
-| [Wallhalla](https://wallhalla.com) | Small, chosen by hand | Its terms forbid bulk downloading, so Chitra downloads in full only what you apply |
-| [Wallhaven](https://wallhaven.cc) | Very large, uploaded by anyone | Only 4K or larger, with 10 or more favourites and light compression. Images marked NSFW need your own API key |
+| [Wallhalla](https://wallhalla.com) | Small collection, chosen by hand | |
+| [Wallhaven](https://wallhaven.cc) | Very large collection | Only popular images of 4K or larger are used. Images marked NSFW need your own free API key |
 
-Chitra is not connected to either site. The pictures belong to their creators, and none are stored in this repository.
+Chitra is not connected to these sites. The wallpapers belong to their creators.
 
-## 🚀 Open the doors
+## 🛠️ For developers
 
-You need Linux with KDE Plasma 6, and the [.NET 10 SDK](https://dotnet.microsoft.com/download) to build it.
+Built with C#, .NET 10 and [Avalonia](https://avaloniaui.net).
 
 ```sh
 git clone https://github.com/siddharthkochar/chitra-bhavan.git
@@ -66,31 +61,12 @@ cd chitra-bhavan
 dotnet run -c Release
 ```
 
-📦 To make a single file that runs without .NET:
-
-```sh
-dotnet publish -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
-./publish/Chitra
-```
-
-⏰ The daily change is on by default. The first start sets up a timer for your user. To stop it, untick
-**Change automatically every** in the app.
-
-## 🔧 Behind the walls
-
-- ⏱️ **Timer:** `chitra.timer`, a systemd user timer, starts `Chitra --auto-change` every hour, and it changes the picture
-  only when due. If you move the program file, open it once. Log: `journalctl --user -u chitra`
-- 📏 **Fit:** pictures that would lose more than 30% when cropped are skipped; those losing 15% or less are preferred
-- 🖥️ **Several screens:** all get the same picture, sized for the largest
-- ⚙️ **Settings:** `~/.config/chitra/settings.json`. This file holds your API key, so do not share it
-- 🕰️ **History and pictures:** `~/.local/share/chitra` (the newest 20 pictures are kept)
-
-## 🧱 Add a new wing
-
 | To add | Implement | Then return it from |
 |---|---|---|
-| 🗺️ A source | `Sources/IWallpaperSource.cs` | `WallpaperSources.All` |
-| 🖥️ A desktop or operating system | `Desktops/IDesktop.cs` | `Desktop.Detect` |
+| 🌐 A source | `Sources/IWallpaperSource.cs` | `WallpaperSources.All` |
+| 🖥️ A desktop | `Desktops/IDesktop.cs` | `Desktop.Detect` |
 | ⏰ A scheduler | `Scheduling/IScheduler.cs` | `Scheduler.Current` |
 
-Windows and macOS are not supported yet.
+- 📦 `tools/package.sh` builds the downloads for all systems.
+- ⚙️ On Linux, settings are in `~/.config/chitra` and pictures in `~/.local/share/chitra`. The settings file holds your
+  API key, so do not share it.
