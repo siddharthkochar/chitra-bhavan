@@ -19,6 +19,8 @@ public sealed class RetryHandler() : DelegatingHandler(new SocketsHttpHandler { 
             catch (Exception e) when (e is HttpRequestException or OperationCanceledException
                 && attempt < MaximumAttempts && request.Method == HttpMethod.Get && !token.IsCancellationRequested)
             {
+                // A phone allows the network a moment after the app opens, so wait a little longer each time.
+                await Task.Delay(TimeSpan.FromMilliseconds(300 * attempt), token);
             }
         }
     }

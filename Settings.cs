@@ -18,10 +18,23 @@ public enum IntervalUnit
 /// <summary>What the user chose. Written only by the window; the automatic change just reads it.</summary>
 public sealed class Settings
 {
+    // Create: without it the path is empty while the folder does not exist yet, as on a new phone.
     private static string FilePath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "chitra", "settings.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create),
+        "chitra", "settings.json");
 
+#if ANDROID
+    public string SourceId { get; set; } =
+        GooglePhotosSource.StartAlbums.Count > 0 ? GooglePhotosSource.SourceId : "wallhaven";
+
+    /// <summary>The shared Google Photos albums to show.</summary>
+    public List<PhotoAlbum> Albums { get; set; } = [.. GooglePhotosSource.StartAlbums];
+
+    /// <summary>False in settings saved before albums existed.</summary>
+    public bool AlbumsOffered { get; set; }
+#else
     public string SourceId { get; set; } = "wallhalla";
+#endif
 
     /// <summary>A list key of the source, or null for its default list.</summary>
     public string? List { get; set; }
@@ -48,7 +61,24 @@ public sealed class Settings
 
     public IntervalUnit IntervalUnit { get; set; } = IntervalUnit.Days;
 
-    public static Settings Load() => JsonFile.Load<Settings>(FilePath);
+    public static Settings Load()
+    {
+        var settings = JsonFile.Load<Settings>(FilePath);
+#if ANDROID
+        // Once only: a phone that had Wallhaven, the only source before, now starts with the albums, if there are any.
+        if (!settings.AlbumsOffered && settings.SourceId == "wallhaven" && settings.Albums.Count > 0)
+        {
+            settings.SourceId = GooglePhotosSource.SourceId;
+            settings.List = null;
+            settings.Types.Clear();
+            settings.Tags.Clear();
+            settings.Color = null;
+        }
+
+        settings.AlbumsOffered = true;
+#endif
+        return settings;
+    }
 
     public void Save() => JsonFile.Save(FilePath, this);
 

@@ -10,8 +10,12 @@ public sealed class State
 {
     private const int MaximumViewed = 100;
 
+    // The phone runs the screen and the hourly job in one process.
+    private static readonly Lock Gate = new();
+
     private static string FilePath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "chitra", "state.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create),
+        "chitra", "state.json");
 
     /// <summary>Wallpapers for the Back and Forward buttons, oldest first, each only once.</summary>
     public List<Wallpaper> Viewed { get; set; } = [];
@@ -30,10 +34,13 @@ public sealed class State
 
     public static State Update(Action<State> change)
     {
-        var state = Load();
-        change(state);
-        JsonFile.Save(FilePath, state);
-        return state;
+        lock (Gate)
+        {
+            var state = Load();
+            change(state);
+            JsonFile.Save(FilePath, state);
+            return state;
+        }
     }
 
     /// <summary>Adds a newly picked wallpaper right after the one on screen, so Back returns to that one.</summary>

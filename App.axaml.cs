@@ -20,7 +20,11 @@ public partial class App : Application
                 desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
                 // This window is never shown; it only gives access to the screen sizes.
-                Dispatcher.UIThread.Post(async () => desktop.Shutdown(await AutoChange.RunAsync(new Window().Screens)));
+                Dispatcher.UIThread.Post(async () =>
+                {
+                    var window = new Window();
+                    desktop.Shutdown(await AutoChange.RunAsync(() => ScreenReader.Read(window.Screens)));
+                });
             }
             else
             {

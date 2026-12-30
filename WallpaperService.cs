@@ -1,7 +1,6 @@
-using Avalonia.Controls;
-using Avalonia.Media.Imaging;
 using Chitra.Desktops;
 using Chitra.Sources;
+using SkiaSharp;
 
 namespace Chitra;
 
@@ -92,19 +91,12 @@ public static class WallpaperService
         return new ApplyResult(string.Join(" ", messages), succeeded);
     }
 
-    /// <summary>The largest connected screen, in real pixels.</summary>
-    public static ScreenSize GetScreenSize(Screens screens)
-    {
-        var bounds = screens.All.Select(screen => screen.Bounds).MaxBy(b => (long)b.Width * b.Height);
-        return bounds is { Width: > 0, Height: > 0 }
-            ? new ScreenSize(bounds.Width, bounds.Height)
-            : throw new InvalidOperationException("Could not read the screen size.");
-    }
-
     private static void CheckSize(byte[] image, ScreenSize screen)
     {
-        using var bitmap = new Bitmap(new MemoryStream(image));
-        if (bitmap.PixelSize.Width < screen.Width || bitmap.PixelSize.Height < screen.Height)
+        using var data = SKData.CreateCopy(image);
+        using var codec = SKCodec.Create(data)
+            ?? throw new InvalidOperationException("The downloaded image could not be read, so it was not used.");
+        if (codec.Info.Width < screen.Width || codec.Info.Height < screen.Height)
         {
             throw new InvalidOperationException("The downloaded image is smaller than the screen, so it was not used.");
         }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chitra: high-quality wallpapers, new every day</title>
-<meta name="description" content="A free desktop app that puts a new high-quality wallpaper on your desktop and lock screen every day. For Linux, Windows and Mac.">
+<meta name="description" content="A free app that puts a new high-quality wallpaper on your desktop, phone and lock screen every day. For Linux, Windows, Mac and Android.">
 <meta property="og:title" content="Chitra: high-quality wallpapers, new every day">
-<meta property="og:description" content="A free desktop app. Every wallpaper is checked before you see it.">
+<meta property="og:description" content="A free app for computers and Android. Every wallpaper is checked before you see it.">
 <meta property="og:image" content="https://siddharthkochar.github.io/chitra-bhavan/dark.png">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
@@ -68,7 +68,7 @@
   .features p { margin-top: 4px; }
 
   #message { margin-top: 10px; }
-  #cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  #cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
   .card { display: flex; flex-direction: column; gap: 12px; }
   .card.yours { border: 2px solid var(--accent); padding: 27px; }
   .card .button { width: 100%; }
@@ -102,12 +102,12 @@
     </nav>
     <div class="intro">
       <h1>A beautiful new wallpaper every day</h1>
-      <p>Chitra changes your desktop and lock screen for you, and shows only high-quality wallpapers that are sharp on your screen.</p>
+      <p>Chitra changes your wallpaper and lock screen for you, and shows only high-quality wallpapers that are sharp on your screen.</p>
       <a class="button" id="main-button" href="#systems">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>
         <span>Download Chitra</span>
       </a>
-      <p class="also" id="also">Free for Linux, Windows and Mac</p>
+      <p class="also" id="also">Free for Linux, Windows, Mac and Android</p>
     </div>
     <div class="shot">
       <picture>
@@ -126,7 +126,7 @@
         <ul class="checks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>Sharp on your screen</h3><p class="soft">The original is at least as large as your screen, so it is never stretched.</p></div></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>The right shape</h3><p class="soft">Images that would lose more than 30% when cropped to your screen are skipped.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>From good sources</h3><p class="soft">Wallhalla is chosen by hand. From Wallhaven, only 4K or larger images that people liked are used.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><h3>From good sources</h3><p class="soft">Wallhalla is chosen by hand. From Wallhaven, only images that people liked are used, in 4K or larger on a computer.</p></div></li>
         </ul>
       </div>
       <div class="panel">
@@ -143,11 +143,11 @@
       <h2>Set it once, or choose each one</h2>
       <div class="features">
         <div><h3>Changes by itself</h3><p class="soft">Every day, or any number of hours or days, even when the app is closed.</p></div>
-        <div><h3>Desktop, lock screen or both</h3><p class="soft">Cropped to the exact size of your screen. On a Mac, desktop only.</p></div>
+        <div><h3>Wallpaper, lock screen or both</h3><p class="soft">Cropped to the exact size of your screen. On a Mac, desktop only.</p></div>
         <div><h3>Your taste</h3><p class="soft">Filter by type, tag and colour, from night skies to minimalist.</p></div>
         <div><h3>No repeats</h3><p class="soft">A used wallpaper returns only after all other matches have been used.</p></div>
         <div><h3>Go back</h3><p class="soft">Return to any of the last 100 wallpapers.</p></div>
-        <div><h3>Nothing to install</h3><p class="soft">Free, with the code on GitHub. Put the app in a folder and open it.</p></div>
+        <div><h3>Free and simple</h3><p class="soft">The code is on GitHub. On a computer there is nothing to install: put the app in a folder and open it.</p></div>
       </div>
     </div>
   </section>
@@ -173,6 +173,11 @@
           <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/v1.1.0-beta.2/Chitra-mac-intel.zip">Intel chip</a>
           <p class="soft">Not tested on a Mac yet. Move Chitra to Applications before opening it. If macOS blocks it, open System Settings, Privacy &amp; Security, and choose <b>Open Anyway</b>.</p>
         </div>
+        <div class="card panel" id="android">
+          <h3>Android <span class="tag">Beta</span></h3>
+          <a class="button" href="https://github.com/siddharthkochar/chitra-bhavan/releases/download/android-v1.1.0-beta.2/Chitra-android.apk">Download for Android</a>
+          <p class="soft">For 64-bit phones with Android 11 or later; tried on a Pixel 9a only. Open the file on your phone. If Android asks, allow your browser to install apps.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -180,18 +185,19 @@
 
 <footer>
   <div class="wrap soft">
-    <span>Wallpapers belong to their creators. Chitra is not connected to Wallhalla or Wallhaven.</span>
+    <span>Wallpapers belong to their creators. Chitra is not connected to Wallhalla, Wallhaven or Google.</span>
     <a href="https://github.com/siddharthkochar/chitra-bhavan">Source code on GitHub</a>
   </div>
 </footer>
 <script>
   const agent = navigator.userAgent;
-  const mobile = /Android|iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
-  const system = mobile ? null : /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) ? 'mac' : /Linux/.test(agent) ? 'linux' : null;
+  const android = /Android/.test(agent);
+  const mobile = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  const system = mobile ? null : android ? 'android' : /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) ? 'mac' : /Linux/.test(agent) ? 'linux' : null;
   const message = document.getElementById('message');
   if (mobile) {
-    message.textContent = 'Chitra is for computers. Open this page on your computer to download it.';
-    document.getElementById('also').textContent = 'For Linux, Windows and Mac computers';
+    message.textContent = 'Chitra is for computers and Android phones. Open this page on one of them to download it.';
+    document.getElementById('also').textContent = 'For Linux, Windows, Mac and Android';
   } else if (system) {
     const card = document.getElementById(system);
     card.classList.add('yours');
@@ -199,10 +205,10 @@
     if (system === 'mac') {
       // Browsers do not reliably tell which chip a Mac has.
       message.textContent = 'You are on a Mac. Choose your chip: Apple menu, About This Mac shows it.';
-    } else if (/aarch64|armv/.test(agent)) {
+    } else if (!android && /aarch64|armv/.test(agent)) {
       message.textContent = 'Your computer has an ARM chip, and there is no version for it yet.';
     } else {
-      const name = system === 'windows' ? 'Windows' : 'Linux';
+      const name = { windows: 'Windows', linux: 'Linux', android: 'Android' }[system];
       const file = card.querySelector('a.button').href;
       const button = document.getElementById('main-button');
       button.href = file;

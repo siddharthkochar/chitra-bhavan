@@ -1,0 +1,425 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:Chitra.Phone"
+             x:Class="Chitra.MainView"
+             TopLevel.AutoSafeAreaPadding="False"
+             Background="{DynamicResource MdSurface}"
+             Foreground="{DynamicResource MdOnSurface}">
+  <!-- The phone's layout. The names match the desktop's MainView.axaml, because both use the same code. -->
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Icons.axaml" />
+        <ResourceInclude Source="/Themes.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.body">
+      <Setter Property="FontSize" Value="{DynamicResource MdBodyMedium}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSurfaceVariant}" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="{DynamicResource MdLabelLarge}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource MdPrimary}" />
+      <Setter Property="Margin" Value="16,18,16,8" />
+    </Style>
+    <Style Selector="TextBlock.problem">
+      <Setter Property="FontSize" Value="{DynamicResource MdBodyMedium}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource MdError}" />
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <!-- A grouped list: rounded containers with small gaps, rounder at the ends of each group. -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource MdSurface}" />
+      <Setter Property="Padding" Value="16,8" />
+      <Setter Property="CornerRadius" Value="16" />
+    </Style>
+    <Style Selector="Border.card.first">
+      <Setter Property="CornerRadius" Value="16,16,4,4" />
+      <Setter Property="Margin" Value="0,0,0,2" />
+    </Style>
+    <Style Selector="Border.card.last">
+      <Setter Property="CornerRadius" Value="4,4,16,16" />
+    </Style>
+
+    <Style Selector="Border.field">
+      <Setter Property="Background" Value="{DynamicResource MdSurfaceContainerHighest}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="MinHeight" Value="56" />
+    </Style>
+    <Style Selector="Border.field:focus-within">
+      <Setter Property="BorderBrush" Value="{DynamicResource MdPrimary}" />
+    </Style>
+    <Style Selector="Border.field TextBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="MinHeight" Value="52" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="{DynamicResource MdBodyLarge}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSurface}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource MdPrimary}" />
+      <Setter Property="SelectionBrush" Value="{DynamicResource MdPrimary}" />
+      <Setter Property="SelectionForegroundBrush" Value="{DynamicResource MdOnPrimary}" />
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource MdOnSurfaceVariant}" />
+    </Style>
+    <!-- The field around it draws the box and the focus line. -->
+    <Style Selector="Border.field TextBox /template/ Border">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="NumericUpDown">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="52" />
+    </Style>
+    <Style Selector="NumericUpDown /template/ ButtonSpinner">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="NumericUpDown /template/ TextBox">
+      <Setter Property="TextInputOptions.ContentType" Value="Digits" />
+    </Style>
+
+    <Style Selector="WrapPanel#TypesPanel > ToggleButton">
+      <Setter Property="Theme" Value="{StaticResource FilterChip}" />
+    </Style>
+
+    <!-- Motion, only while the phone has animations on. -->
+    <Style Selector=":is(UserControl).motion :is(TemplatedControl) /template/ Border.morph">
+      <Setter Property="Transitions">
+        <Transitions>
+          <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.4" Easing="{StaticResource FastSpatial}" />
+          <BrushTransition Property="Background" Duration="0:0:0.15" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+          <DoubleTransition Property="Width" Duration="0:0:0.4" Easing="{StaticResource FastSpatial}" />
+          <DoubleTransition Property="Height" Duration="0:0:0.4" Easing="{StaticResource FastSpatial}" />
+          <ThicknessTransition Property="Margin" Duration="0:0:0.4" Easing="{StaticResource FastSpatial}" />
+        </Transitions>
+      </Setter>
+    </Style>
+  </UserControl.Styles>
+
+  <Panel x:Name="Pages">
+    <Panel IsVisible="{Binding !#SettingsToggle.IsChecked}">
+      <!-- The whole screen, cut as the wallpaper will be. -->
+      <Image x:Name="Preview" Stretch="UniformToFill" />
+
+      <!-- Shade behind the system bars, so that their white icons can be read over any picture. -->
+      <Border x:Name="TopScrim" VerticalAlignment="Top" IsHitTestVisible="False" IsVisible="False">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#99000000" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <Border x:Name="BottomScrim" VerticalAlignment="Bottom" IsHitTestVisible="False" IsVisible="False">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,100%" EndPoint="0%,0%">
+            <GradientStop Offset="0" Color="#99000000" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+
+      <!-- What is shown in the space above the controls. -->
+      <Panel x:Name="Stage">
+        <StackPanel x:Name="EmptyState" Spacing="16" VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="False">
+          <Border Width="96" Height="96" CornerRadius="32" Background="{DynamicResource MdSecondaryContainer}"
+                  HorizontalAlignment="Center">
+            <p:SymbolIcon x:Name="EmptyIcon" Size="48" Data="{StaticResource IconOffline}"
+                          Foreground="{DynamicResource MdOnSecondaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock x:Name="EmptyText" TextAlignment="Center" FontSize="{DynamicResource MdBodyLarge}" MaxWidth="320" />
+          <Button x:Name="RetryButton" Theme="{StaticResource Tonal}" HorizontalAlignment="Center" Click="OnRetryClick" />
+        </StackPanel>
+        <p:LoadingIndicator x:Name="Busy" Width="72" Height="72" IsVisible="False" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" Fill="{DynamicResource MdOnPrimaryContainer}"
+                            Container="{DynamicResource MdPrimaryContainer}" AutomationProperties.Name="Loading" />
+      </Panel>
+
+      <ToggleButton x:Name="SettingsToggle" Theme="{StaticResource IconToggle}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    AutomationProperties.Name="Settings">
+        <p:SymbolIcon Data="{StaticResource IconSettings}" />
+      </ToggleButton>
+
+      <Border x:Name="Snackbar" VerticalAlignment="Bottom" IsVisible="False" CornerRadius="4" Padding="16,14"
+              Background="{DynamicResource MdInverseSurface}" BoxShadow="0 3 8 0 #50000000">
+        <TextBlock x:Name="SnackbarText" FontSize="{DynamicResource MdBodyMedium}" Foreground="{DynamicResource MdInverseOnSurface}"
+                   AutomationProperties.LiveSetting="Polite" />
+      </Border>
+
+      <!-- The floating sheet with the controls. -->
+      <Border x:Name="Sheet" VerticalAlignment="Bottom" CornerRadius="28" Background="{DynamicResource MdSurfaceContainer}"
+              BoxShadow="0 4 16 0 #40000000" ClipToBounds="True">
+        <ScrollViewer x:Name="SheetScroll">
+          <StackPanel x:Name="SheetBody" Margin="16" Spacing="12">
+            <StackPanel x:Name="Heading" Spacing="2" Margin="4,0">
+              <TextBlock x:Name="TitleText" FontSize="{DynamicResource MdHeadlineSmall}" FontWeight="Bold" MaxLines="2"
+                         TextTrimming="CharacterEllipsis" Padding="0,0,6,0" IsVisible="False" />
+              <TextBlock x:Name="SizeText" Classes="body" />
+              <TextBlock x:Name="StatusText" Classes="body" IsVisible="False" />
+              <TextBlock x:Name="MainProblemText" Classes="problem" />
+            </StackPanel>
+
+            <ScrollViewer x:Name="TagScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+              <StackPanel x:Name="CurrentTagsPanel" Orientation="Horizontal" Spacing="8" MinHeight="48" />
+            </ScrollViewer>
+
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+              <Button x:Name="BackButton" Theme="{StaticResource IconTonal}" Height="64" IsEnabled="False" Click="OnBackClick"
+                      AutomationProperties.Name="Previous wallpaper">
+                <p:SymbolIcon Data="{StaticResource IconArrowBack}" />
+              </Button>
+              <Button x:Name="RandomButton" Grid.Column="1" Theme="{StaticResource Filled}" MinHeight="64"
+                      HorizontalAlignment="Stretch" Padding="8,8" Click="OnRandomClick" AutomationProperties.Name="New random">
+                <Button.Styles>
+                  <Style Selector="Button">
+                    <Setter Property="CornerRadius" Value="32" />
+                  </Style>
+                  <Style Selector="Button:pressed">
+                    <Setter Property="CornerRadius" Value="16" />
+                  </Style>
+                </Button.Styles>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <p:SymbolIcon x:Name="ShuffleIcon" Data="{StaticResource IconShuffle}" VerticalAlignment="Center" />
+                  <TextBlock Text="New random" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                </StackPanel>
+              </Button>
+              <Button x:Name="ForwardButton" Grid.Column="2" Theme="{StaticResource IconTonal}" Height="64" IsEnabled="False"
+                      Click="OnForwardClick" AutomationProperties.Name="Next wallpaper">
+                <p:SymbolIcon Data="{StaticResource IconArrowForward}" />
+              </Button>
+            </Grid>
+
+            <ListBox x:Name="TargetBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource Segment}"
+                     SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="Apply to">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBoxItem Classes="first" AutomationProperties.Name="Wallpaper">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <p:SymbolIcon Size="18" Data="{StaticResource IconHome}" VerticalAlignment="Center" />
+                  <TextBlock Text="Home" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                </StackPanel>
+              </ListBoxItem>
+              <ListBoxItem AutomationProperties.Name="Lock screen">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <p:SymbolIcon Size="18" Data="{StaticResource IconLock}" VerticalAlignment="Center" />
+                  <TextBlock Text="Lock" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                </StackPanel>
+              </ListBoxItem>
+              <ListBoxItem Classes="last" AutomationProperties.Name="Wallpaper and lock screen">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <p:SymbolIcon Size="18" Data="{StaticResource IconBoth}" VerticalAlignment="Center" />
+                  <TextBlock Text="Both" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                </StackPanel>
+              </ListBoxItem>
+            </ListBox>
+
+            <Button x:Name="ApplyButton" Theme="{StaticResource Tertiary}" Content="Apply" HorizontalAlignment="Stretch"
+                    IsEnabled="False" Click="OnApplyClick" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Panel>
+
+    <Grid x:Name="SettingsPage" RowDefinitions="Auto,*" IsVisible="{Binding #SettingsToggle.IsChecked}"
+          Background="{DynamicResource MdSurfaceContainer}">
+      <StackPanel x:Name="SettingsHeader">
+        <Button Theme="{StaticResource IconPlain}" HorizontalAlignment="Left" Margin="8,8,0,0" Click="OnCloseSettingsClick"
+                AutomationProperties.Name="Close settings">
+          <p:SymbolIcon Data="{StaticResource IconArrowBack}" />
+        </Button>
+        <TextBlock Text="Settings" FontSize="{DynamicResource MdHeadlineLarge}" FontWeight="Bold" Margin="24,8,24,8" />
+        <TextBlock x:Name="SettingsProblemText" Classes="problem" Margin="24,0,24,8" />
+      </StackPanel>
+
+      <!-- Kept apart from the header, so that Back still works while the settings are off during loading. -->
+      <Border x:Name="SettingsPanel" Grid.Row="1">
+        <ScrollViewer>
+          <StackPanel x:Name="SettingsBody">
+            <TextBlock x:Name="SourceLabel" Classes="section" Text="Source" Margin="16,0,16,8" />
+            <ListBox x:Name="SourceBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource Row}"
+                     SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="Source">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem:nth-child(1)">
+                  <Setter Property="CornerRadius" Value="16,16,4,4" />
+                </Style>
+                <Style Selector="ListBoxItem:nth-last-child(1)">
+                  <Setter Property="CornerRadius" Value="4,4,16,16" />
+                </Style>
+              </ListBox.Styles>
+            </ListBox>
+
+            <TextBlock x:Name="AlbumsLabel" Classes="section" Text="Albums" />
+            <StackPanel x:Name="AlbumsArea">
+              <Border x:Name="NoAlbums" Classes="card first" Padding="16,20" IsVisible="False">
+                <StackPanel Spacing="12">
+                  <Border Width="64" Height="64" CornerRadius="20" Background="{DynamicResource MdSecondaryContainer}"
+                          HorizontalAlignment="Center">
+                    <p:SymbolIcon Size="32" Data="{StaticResource IconNoPicture}" Foreground="{DynamicResource MdOnSecondaryContainer}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                  <TextBlock TextAlignment="Center" FontSize="{DynamicResource MdBodyLarge}"
+                             Text="No albums yet. Paste the link of a shared Google Photos album below." />
+                </StackPanel>
+              </Border>
+              <StackPanel x:Name="AlbumRows" />
+              <Border Classes="card last" Padding="16,12">
+                <StackPanel Spacing="8">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Border Classes="field">
+                      <TextBox x:Name="AlbumBox" PlaceholderText="Paste an album link" AutomationProperties.Name="Album link"
+                               TextInputOptions.ContentType="Url" KeyDown="OnAlbumKeyDown" />
+                    </Border>
+                    <Button x:Name="AddAlbumButton" Grid.Column="1" Theme="{StaticResource IconTonal}" Click="OnAddAlbumClick"
+                            AutomationProperties.Name="Add album">
+                      <p:SymbolIcon Data="{StaticResource IconAdd}" />
+                    </Button>
+                  </Grid>
+                  <TextBlock x:Name="AlbumProblem" Classes="problem" AutomationProperties.LiveSetting="Polite" />
+                  <TextBlock Classes="body"
+                             Text="Anyone's shared album works. It is read the way a browser reads it, so Google can change this at any time." />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <TextBlock Classes="section" Text="Automatic change" />
+            <Border Classes="card first">
+              <CheckBox x:Name="AutoBox" Theme="{StaticResource Switch}" Content="Change automatically" MinHeight="56" />
+            </Border>
+            <Border Classes="card last" Padding="16">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="body" Text="Change every" />
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                  <Button Theme="{StaticResource IconTonal}" Click="OnLessClick" AutomationProperties.Name="Decrease interval">
+                    <p:SymbolIcon Data="{StaticResource IconRemove}" />
+                  </Button>
+                  <Border Grid.Column="1" Classes="field">
+                    <NumericUpDown x:Name="IntervalBox" Minimum="1" Maximum="365" Increment="1" FormatString="0" TextAlignment="Center"
+                                   ShowButtonSpinner="False" AutomationProperties.Name="Interval" />
+                  </Border>
+                  <Button Grid.Column="2" Theme="{StaticResource IconTonal}" Click="OnMoreClick"
+                          AutomationProperties.Name="Increase interval">
+                    <p:SymbolIcon Data="{StaticResource IconAdd}" />
+                  </Button>
+                </Grid>
+                <ListBox x:Name="UnitBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource Segment}"
+                         SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="Interval unit">
+                  <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                  </ListBox.ItemsPanel>
+                  <ListBoxItem Classes="first" Content="hours" />
+                  <ListBoxItem Classes="last" Content="days" />
+                </ListBox>
+              </StackPanel>
+            </Border>
+
+            <TextBlock Classes="section" Text="List" />
+            <Border Classes="card">
+              <ListBox x:Name="ListBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource ChoiceChip}"
+                       SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="List">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel />
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+              </ListBox>
+            </Border>
+
+            <TextBlock x:Name="TypesLabel" Classes="section" Text="Types" />
+            <Border x:Name="TypesArea" Classes="card">
+              <StackPanel Spacing="4">
+                <WrapPanel x:Name="TypesPanel" ItemSpacing="8" />
+                <TextBlock Classes="body" Text="Choose one or more. With none chosen, every type except Anime and People is used." Margin="0,0,0,8" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="TagsLabel" Classes="section" Text="Tags" />
+            <Border x:Name="TagsArea" Classes="card" Padding="16,12">
+              <StackPanel Spacing="8">
+                <WrapPanel x:Name="TagsPanel" ItemSpacing="8" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <Border Classes="field">
+                    <TextBox x:Name="TagBox" PlaceholderText="Add a tag" AutomationProperties.Name="New tag" KeyDown="OnTagKeyDown" />
+                  </Border>
+                  <Button Grid.Column="1" Theme="{StaticResource IconTonal}" Click="OnAddTagClick" AutomationProperties.Name="Add tag">
+                    <p:SymbolIcon Data="{StaticResource IconAdd}" />
+                  </Button>
+                </Grid>
+                <TextBlock Classes="body" Text="Type any tag, or tap one under the picture. Any of your tags may match." />
+              </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="ColorLabel" Classes="section" Text="Colour" />
+            <ListBox x:Name="ColorBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource Swatch}"
+                     SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="Colour">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel ItemSpacing="6" LineSpacing="6" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Panel>
+                    <Ellipse Fill="{ReflectionBinding Converter={x:Static p:Swatches.Fill}}" Stroke="{DynamicResource MdOutline}"
+                             StrokeThickness="1" />
+                    <p:SymbolIcon Classes="chosen" Data="{DynamicResource IconCheck}"
+                                  Foreground="{ReflectionBinding Converter={x:Static p:Swatches.Ink}}" HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                  </Panel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem p|SymbolIcon.chosen">
+                  <Setter Property="IsVisible" Value="False" />
+                </Style>
+                <Style Selector="ListBoxItem:selected p|SymbolIcon.chosen">
+                  <Setter Property="IsVisible" Value="True" />
+                </Style>
+              </ListBox.Styles>
+            </ListBox>
+
+            <TextBlock x:Name="RatingLabel" Classes="section" Text="Content" />
+            <ListBox x:Name="RatingBox" Theme="{StaticResource Plain}" ItemContainerTheme="{StaticResource Row}"
+                     SelectionMode="Single,AlwaysSelected" AutoScrollToSelectedItem="False" AutomationProperties.Name="Content">
+              <ListBoxItem Classes="first" Content="SFW only" />
+              <ListBoxItem Content="Sketchy only" />
+              <ListBoxItem Content="NSFW and Sketchy" />
+              <ListBoxItem Classes="last" Content="SFW, Sketchy and NSFW" />
+            </ListBox>
+
+            <TextBlock x:Name="KeyLabel" Classes="section" Text="API key" />
+            <Border x:Name="KeyArea" Classes="card" Padding="16,12">
+              <StackPanel Spacing="8">
+                <Border Classes="field">
+                  <TextBox x:Name="KeyBox" PasswordChar="•" PlaceholderText="Wallhaven API key" AutomationProperties.Name="API key" />
+                </Border>
+                <TextBlock x:Name="KeyHint" Classes="body" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Classes="body" Margin="16,18,16,0" Text="Icons: Material Symbols by Google, Apache License 2.0." />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Panel>
+</UserControl>

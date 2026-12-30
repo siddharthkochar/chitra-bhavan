@@ -18,6 +18,9 @@ public static class Desktop
 
     private static IDesktop? Detect()
     {
+#if ANDROID
+        return new Chitra.Phone.AndroidDesktop();
+#else
         if (OperatingSystem.IsWindows())
         {
             return new WindowsDesktop();
@@ -30,5 +33,6 @@ public static class Desktop
 
         var names = Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "";
         return OperatingSystem.IsLinux() && names.Split(':').Contains("KDE") ? new KdePlasmaDesktop() : null;
+#endif
     }
 }

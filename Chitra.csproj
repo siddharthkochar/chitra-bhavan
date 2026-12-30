@@ -8,10 +8,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The phone app is a project of its own that links the shared files from here. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Android/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
     <AvaloniaResource Include="Assets/icon.png" />
+    <AvaloniaXaml Remove="Android/**" />
   </ItemGroup>
 
   <ItemGroup>

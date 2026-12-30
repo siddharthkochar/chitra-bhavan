@@ -1,0 +1,360 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:p="using:Chitra.Phone">
+  <!-- The phone's controls in the Material 3 Expressive style. Sizes, corner radii and colour roles follow Google's
+       material-components-android tokens; a pressed control's corners tighten. -->
+
+  <!-- The springs of Material's expressive motion: fast spatial for shapes, default spatial for bigger moves. -->
+  <p:SpringCurve x:Key="FastSpatial" Damping="0.6" Stiffness="800" Seconds="0.4" />
+  <p:SpringCurve x:Key="DefaultSpatial" Damping="0.8" Stiffness="380" Seconds="0.45" />
+
+  <!-- Filled button, 56 high. The others are based on it. -->
+  <ControlTheme x:Key="Filled" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource MdPrimary}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnPrimary}" />
+    <Setter Property="CornerRadius" Value="28" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Padding" Value="20,8" />
+    <Setter Property="FontSize" Value="{DynamicResource MdTitleMedium}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="morph" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <Panel>
+            <Border Name="State" Classes="morph" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
+                              Foreground="{TemplateBinding Foreground}" TextWrapping="Wrap" TextAlignment="Center"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#State">
+      <Setter Property="Opacity" Value="0.1" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource MdDisabledContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdDisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Tertiary" TargetType="Button" BasedOn="{StaticResource Filled}">
+    <Setter Property="Background" Value="{DynamicResource MdTertiary}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnTertiary}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource MdDisabledContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdDisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Tonal" TargetType="Button" BasedOn="{StaticResource Filled}">
+    <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource MdDisabledContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdDisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Round icon buttons: 56 (medium) and 48 (small). -->
+  <ControlTheme x:Key="IconTonal" TargetType="Button" BasedOn="{StaticResource Tonal}">
+    <Setter Property="Width" Value="56" />
+    <Setter Property="Height" Value="56" />
+    <Setter Property="Padding" Value="0" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="IconSmall" TargetType="Button" BasedOn="{StaticResource Tonal}">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="Padding" Value="0" />
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="IconPlain" TargetType="Button" BasedOn="{StaticResource IconSmall}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSurface}" />
+  </ControlTheme>
+
+  <ControlTheme x:Key="IconToggle" TargetType="ToggleButton">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="morph" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Chips are 36 high inside a 48 high touch area. -->
+  <ControlTheme x:Key="Chip" TargetType="Button">
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSurfaceVariant}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border Classes="morph" Name="PART_Container" Margin="0,6" MinHeight="36" Padding="12,6" Background="Transparent"
+                  BorderBrush="{DynamicResource MdOutlineVariant}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                              FontSize="{DynamicResource MdLabelLarge}" FontWeight="Medium" HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource MdDisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="FilterChip" TargetType="ToggleButton">
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSurfaceVariant}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border Classes="morph" Name="PART_Container" Margin="0,6" MinHeight="36" Padding="12,6" Background="Transparent"
+                  BorderBrush="{DynamicResource MdOutlineVariant}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <p:SymbolIcon Name="Tick" Size="18" Data="{DynamicResource IconCheck}" Foreground="{TemplateBinding Foreground}"
+                            IsVisible="False" VerticalAlignment="Center" />
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                FontSize="{DynamicResource MdLabelLarge}" FontWeight="Medium" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#PART_Container">
+      <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^:checked /template/ p|SymbolIcon#Tick">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource MdDisabledContent}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A Material switch with its label. -->
+  <ControlTheme x:Key="Switch" TargetType="CheckBox">
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Background="Transparent">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" TextWrapping="Wrap"
+                            FontSize="{DynamicResource MdBodyLarge}" Foreground="{DynamicResource MdOnSurface}"
+                            VerticalAlignment="Center" />
+          <Border Name="Track" Grid.Column="1" Width="52" Height="32" CornerRadius="16" BorderThickness="2"
+                  VerticalAlignment="Center" Background="{DynamicResource MdSurfaceContainerHighest}"
+                  BorderBrush="{DynamicResource MdOutline}">
+            <Border Name="Thumb" Classes="morph" Width="16" Height="16" CornerRadius="14" Margin="6,0,0,0"
+                    HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource MdOutline}">
+              <p:SymbolIcon Name="Tick" Size="16" Data="{DynamicResource IconCheck}" Foreground="{DynamicResource MdPrimary}"
+                            IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </Border>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked /template/ Border#Track">
+      <Setter Property="Background" Value="{DynamicResource MdPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MdPrimary}" />
+    </Style>
+    <Style Selector="^:checked /template/ Border#Thumb">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="Margin" Value="22,0,0,0" />
+      <Setter Property="Background" Value="{DynamicResource MdOnPrimary}" />
+    </Style>
+    <Style Selector="^:checked /template/ p|SymbolIcon#Tick">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A list box that is only its items: a button group, a set of chips or swatches. -->
+  <ControlTheme x:Key="Plain" TargetType="ListBox">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- One part of a connected button group; the chosen one turns fully round. Classes first and last mark the ends. -->
+  <ControlTheme x:Key="Segment" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Margin" Value="1,0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="morph" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="8,6">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}"
+                            FontSize="{DynamicResource MdLabelLarge}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.first">
+      <Setter Property="CornerRadius" Value="24,8,8,24" />
+    </Style>
+    <Style Selector="^.last">
+      <Setter Property="CornerRadius" Value="8,24,24,8" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource MdSecondary}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSecondary}" />
+      <Setter Property="CornerRadius" Value="24" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A chip that is one choice of several. -->
+  <ControlTheme x:Key="ChoiceChip" TargetType="ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSurfaceVariant}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border Classes="morph" Name="PART_Container" Margin="0,6" MinHeight="36" Padding="12,6" Background="Transparent"
+                  BorderBrush="{DynamicResource MdOutlineVariant}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <p:SymbolIcon Name="Tick" Size="18" Data="{DynamicResource IconCheck}" Foreground="{TemplateBinding Foreground}"
+                            IsVisible="False" VerticalAlignment="Center" />
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}"
+                                FontSize="{DynamicResource MdLabelLarge}" FontWeight="Medium" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:selected">
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_Container">
+      <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^:selected /template/ p|SymbolIcon#Tick">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Swatch" TargetType="ListBoxItem">
+    <Setter Property="Width" Value="52" />
+    <Setter Property="Height" Value="52" />
+    <Setter Property="CornerRadius" Value="26" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <!-- Each one is named after its colour for screen readers. -->
+    <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="morph" Background="Transparent" BorderThickness="3" BorderBrush="{TemplateBinding BorderBrush}"
+                CornerRadius="{TemplateBinding CornerRadius}" Padding="3">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource MdPrimary}" />
+      <Setter Property="CornerRadius" Value="16" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A row of a grouped list, one choice of several. -->
+  <ControlTheme x:Key="Row" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="{DynamicResource MdSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource MdOnSurface}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinHeight" Value="56" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="morph" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="16,8">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                              FontSize="{DynamicResource MdBodyLarge}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <p:SymbolIcon Name="Tick" Grid.Column="1" Data="{DynamicResource IconCheck}" Foreground="{TemplateBinding Foreground}"
+                          IsVisible="False" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^.first">
+      <Setter Property="CornerRadius" Value="16,16,4,4" />
+    </Style>
+    <Style Selector="^.last">
+      <Setter Property="CornerRadius" Value="4,4,16,16" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource MdSecondaryContainer}" />
+      <Setter Property="Foreground" Value="{DynamicResource MdOnSecondaryContainer}" />
+      <Setter Property="CornerRadius" Value="16" />
+    </Style>
+    <Style Selector="^:selected /template/ p|SymbolIcon#Tick">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

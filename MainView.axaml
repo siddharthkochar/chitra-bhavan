@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Chitra.MainView">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,14,0,6" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Opacity" Value="0.7" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="Auto,*">
+    <Border x:Name="SettingsPanel" Width="360" Background="#10808080" IsVisible="{Binding #SettingsToggle.IsChecked}">
+      <Grid RowDefinitions="*,Auto">
+        <ScrollViewer>
+          <StackPanel Margin="20,6,20,16">
+            <TextBlock x:Name="SourceLabel" Classes="label" Text="Source" />
+            <ComboBox x:Name="SourceBox" HorizontalAlignment="Stretch" AutomationProperties.Name="Source" />
+
+            <TextBlock Classes="label" Text="List" />
+            <ComboBox x:Name="ListBox" HorizontalAlignment="Stretch" AutomationProperties.Name="List" />
+
+            <TextBlock x:Name="TypesLabel" Classes="label" Text="Types" />
+            <StackPanel x:Name="TypesArea" Spacing="6">
+              <WrapPanel x:Name="TypesPanel" ItemSpacing="6" LineSpacing="6" />
+              <TextBlock Classes="hint" Text="Choose one or more. With none chosen, every type is used." />
+            </StackPanel>
+
+            <TextBlock x:Name="TagsLabel" Classes="label" Text="Tags" />
+            <StackPanel x:Name="TagsArea" Spacing="6">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox x:Name="TagBox" AutomationProperties.Name="New tag" KeyDown="OnTagKeyDown" />
+                <Button Grid.Column="1" Content="Add" Click="OnAddTagClick" />
+              </Grid>
+              <WrapPanel x:Name="TagsPanel" ItemSpacing="6" LineSpacing="6" />
+              <TextBlock Classes="hint"
+                         Text="Type any tag, or click one under the wallpaper. Any of your tags may match. Click one here to remove it." />
+            </StackPanel>
+
+            <TextBlock x:Name="ColorLabel" Classes="label" Text="Colour" />
+            <ComboBox x:Name="ColorBox" HorizontalAlignment="Stretch" AutomationProperties.Name="Colour" />
+
+            <TextBlock x:Name="RatingLabel" Classes="label" Text="Content" />
+            <ComboBox x:Name="RatingBox" HorizontalAlignment="Stretch" AutomationProperties.Name="Content">
+              <ComboBoxItem Content="SFW only" />
+              <ComboBoxItem Content="Sketchy only" />
+              <ComboBoxItem Content="NSFW and Sketchy" />
+              <ComboBoxItem Content="SFW, Sketchy and NSFW" />
+            </ComboBox>
+
+            <TextBlock x:Name="KeyLabel" Classes="label" Text="API key" />
+            <StackPanel x:Name="KeyArea" Spacing="6">
+              <TextBox x:Name="KeyBox" PasswordChar="•" AutomationProperties.Name="API key" />
+              <TextBlock x:Name="KeyHint" Classes="hint" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Padding="20,0,20,20" BorderBrush="#30808080" BorderThickness="0,1,0,0">
+          <StackPanel>
+            <CheckBox x:Name="AutoBox" Content="Change automatically every" Margin="0,8,0,6" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <NumericUpDown x:Name="IntervalBox" Minimum="1" Maximum="365" Increment="1" FormatString="0"
+                             AutomationProperties.Name="Interval" />
+              <ComboBox x:Name="UnitBox" Grid.Column="1" HorizontalAlignment="Stretch" AutomationProperties.Name="Interval unit">
+                <ComboBoxItem Content="hours" />
+                <ComboBoxItem Content="days" />
+              </ComboBox>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="*,Auto,Auto" Margin="20" RowSpacing="14">
+      <Border CornerRadius="8" ClipToBounds="True" Background="#18808080">
+        <Panel>
+          <Image x:Name="Preview" Stretch="Uniform" />
+          <ProgressBar x:Name="Busy" IsIndeterminate="True" VerticalAlignment="Bottom" IsVisible="False" />
+        </Panel>
+      </Border>
+
+      <StackPanel Grid.Row="1" Spacing="4">
+        <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="CurrentTagsPanel" Orientation="Horizontal" Spacing="6" Margin="0,4,0,10" MinHeight="30" />
+        </ScrollViewer>
+      </StackPanel>
+
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="10">
+        <ToggleButton x:Name="SettingsToggle" Content="Settings" IsChecked="True" />
+        <Button x:Name="BackButton" Grid.Column="1" Content="← Back" IsEnabled="False" Click="OnBackClick" />
+        <Button x:Name="ForwardButton" Grid.Column="2" Content="Forward →" IsEnabled="False" Click="OnForwardClick" />
+        <Button x:Name="RandomButton" Grid.Column="3" Content="New random" Click="OnRandomClick" />
+        <ComboBox x:Name="TargetBox" Grid.Column="5" HorizontalAlignment="Stretch" AutomationProperties.Name="Apply to">
+          <ComboBoxItem Content="Wallpaper" />
+          <ComboBoxItem Content="Lock screen" />
+          <ComboBoxItem Content="Wallpaper and lock screen" />
+        </ComboBox>
+        <Button x:Name="ApplyButton" Grid.Column="6" Content="Apply" Classes="accent" IsEnabled="False" Click="OnApplyClick" />
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

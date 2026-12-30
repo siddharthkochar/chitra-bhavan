@@ -9,17 +9,30 @@ namespace Chitra.Sources;
 /// wallhaven.cc. Anyone can upload there, so quality varies: only images of at least 4K that people liked and that
 /// are not strongly compressed are used. In a test of 40 such images, 37 had good detail; without this, 14 of 20.
 /// </summary>
-public sealed class WallhavenSource : IWallpaperSource
+/// <param name="forPhone">
+/// Search tall pictures at least as large as the screen, and skip files too large for mobile data or a phone's memory.
+/// Most of the site's tall pictures are anime, so those are left out unless that type is chosen.
+/// </param>
+public sealed class WallhavenSource(bool forPhone = false) : IWallpaperSource
 {
     private const int MaximumPagesPerSearch = 5;
     private const int MinimumFavorites = 10;
     private const double MinimumBitsPerPixel = 1.0;
     private const long MaximumBytes = 30_000_000;
+
+    // The phone has no smaller preview, so every picture looked at is downloaded whole.
+    private const long MaximumPhoneBytes = 8_000_000;
+    private const long MaximumPhonePixels = 40_000_000;
+    private const double MaximumPhoneCropLoss = 0.30;
     private const string LatestList = "latest";
     private const string AllCategories = "111";
+    private const string GeneralCategory = "100";
 
     private static readonly (int Width, int Height)[] Ratios =
         [(16, 9), (16, 10), (21, 9), (32, 9), (3, 2), (4, 3), (5, 4), (1, 1), (10, 16), (9, 16)];
+
+    private static readonly (int Width, int Height)[] PhoneRatios =
+        [(9, 16), (10, 16), (9, 18), (9, 19), (9, 20), (9, 21), (1, 2)];
 
     // The site has categories only for anime and people; the other types are searches.
     private static readonly Dictionary<string, (string Search, string Category)> Queries = new()
@@ -135,8 +148,9 @@ public sealed class WallhavenSource : IWallpaperSource
             _ => filter.Tags.DefaultIfEmpty(""), (type, tag) => ($"{type.Search} {tag}".Trim(), type.Category)).ToArray();
 
         Random.Shared.Shuffle(queries);
-        foreach (var (search, category) in queries)
+        foreach (var query in queries)
         {
+            var (search, category) = forPhone ? WithoutAnime(query) : query;
             string? seed = null;
             for (var number = 1; number <= MaximumPagesPerSearch; number++)
             {
@@ -177,12 +191,18 @@ public sealed class WallhavenSource : IWallpaperSource
         return await Task.Run(() => ImageFitter.Fit(original, screen), token);
     }
 
-    private static string SearchUrl(WallpaperFilter filter, string search, string category, int page, string? seed)
+    /// <summary>Some drawings are filed under general, so the tag is excluded as well.</summary>
+    private static (string Search, string Category) WithoutAnime((string Search, string Category) query) =>
+        query.Category == AllCategories ? ($"{query.Search} -anime".Trim(), GeneralCategory) : query;
+
+    private string SearchUrl(WallpaperFilter filter, string search, string category, int page, string? seed)
     {
         var screen = filter.Screen;
         var (width, height) = screen.Aspect >= 1 ? (3840, 2160) : (2160, 3840);
-        var ratios = Ratios
-            .Where(ratio => QualityRule.CropLoss((double)ratio.Width / ratio.Height, screen.Aspect) <= QualityRule.GoodCropLoss)
+        (width, height) = forPhone ? (screen.Width, screen.Height) : (Math.Max(width, screen.Width), Math.Max(height, screen.Height));
+        var loss = forPhone ? MaximumPhoneCropLoss : QualityRule.GoodCropLoss;
+        var ratios = (forPhone ? PhoneRatios : Ratios)
+            .Where(ratio => QualityRule.CropLoss((double)ratio.Width / ratio.Height, screen.Aspect) <= loss)
             .Select(ratio => $"{ratio.Width}x{ratio.Height}");
 
         // The three digits switch SFW, Sketchy and NSFW on or off. The last one needs a key.
@@ -196,8 +216,7 @@ public sealed class WallhavenSource : IWallpaperSource
         };
         var sorting = Sortings.GetValueOrDefault(filter.List ?? "", "random");
         var url = $"https://wallhaven.cc/api/v1/search?sorting={sorting}&categories={category}&purity={purity}"
-            + $"&atleast={Math.Max(width, screen.Width)}x{Math.Max(height, screen.Height)}"
-            + $"&ratios={string.Join(',', ratios)}&q={Uri.EscapeDataString(search)}&page={page}";
+            + $"&atleast={width}x{height}&ratios={string.Join(',', ratios)}&q={Uri.EscapeDataString(search)}&page={page}";
         url += filter.Color is null ? "" : $"&colors={Uri.EscapeDataString(filter.Color)}";
         return seed is null ? url : $"{url}&seed={Uri.EscapeDataString(seed)}";
     }
@@ -221,9 +240,10 @@ public sealed class WallhavenSource : IWallpaperSource
             ?? throw new InvalidOperationException("Wallhaven sent an empty answer.");
     }
 
-    private static bool IsGoodQuality(Item item) =>
+    private bool IsGoodQuality(Item item) =>
         item.Favorites >= MinimumFavorites
-        && item.FileSize <= MaximumBytes
+        && item.FileSize <= (forPhone ? MaximumPhoneBytes : MaximumBytes)
+        && (!forPhone || (long)item.Width * item.Height <= MaximumPhonePixels)
         && item.FileSize * 8.0 / ((double)item.Width * item.Height) >= MinimumBitsPerPixel;
 
     private async Task<byte[]> GetOriginalAsync(Wallpaper wallpaper, CancellationToken token)

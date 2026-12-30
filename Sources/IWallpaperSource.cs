@@ -39,7 +39,13 @@ public interface IWallpaperSource
 
     /// <summary>Downloads the wallpaper cropped to exactly the screen's size.</summary>
     Task<byte[]> DownloadAsync(Wallpaper wallpaper, ScreenSize screen, CancellationToken token);
+
+    /// <summary>Gets ready to choose from everything, when there is time for it: the run without a window.</summary>
+    Task PrepareAsync(CancellationToken token) => Task.CompletedTask;
 }
+
+/// <summary>A problem whose message is shown to the user as it is.</summary>
+public sealed class SourceException(string message) : Exception(message);
 
 public enum ContentRating
 {
@@ -77,7 +83,14 @@ public sealed record Wallpaper(string SourceId, string Id, string Title, int Wid
 
 public static class WallpaperSources
 {
+#if ANDROID
+    public static GooglePhotosSource Albums { get; } = new(() => Settings.Load().Albums);
+
+    // Wallhalla has no pictures tall enough for a phone. The first one is the default.
+    public static IReadOnlyList<IWallpaperSource> All { get; } = [Albums, new WallhavenSource(forPhone: true)];
+#else
     public static IReadOnlyList<IWallpaperSource> All { get; } = [new WallhallaSource(), new WallhavenSource()];
+#endif
 
     public static IWallpaperSource Get(string id) => All.FirstOrDefault(source => source.Id == id) ?? All[0];
 }

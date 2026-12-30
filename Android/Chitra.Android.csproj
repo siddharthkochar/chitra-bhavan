@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The phone app. It links the shared files of the desktop app and adds its own layout and the Android parts.
+       No namespace ends in ".Android": inside one, the platform's own Android.* names would not resolve. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>30</SupportedOSPlatformVersion>
+    <RootNamespace>Chitra.Phone</RootNamespace>
+    <AssemblyName>Chitra</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>dev.kochar.chitra</ApplicationId>
+    <ApplicationTitle>Chitra</ApplicationTitle>
+    <!-- The desktop app's version. -->
+    <ApplicationDisplayVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../Chitra.csproj')), '&lt;Version&gt;(.*)&lt;/Version&gt;').Groups[1].Value)</ApplicationDisplayVersion>
+    <ApplicationVersion>6</ApplicationVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Trimming only what says it can be trimmed, and keeping the JSON reading that the settings and the sources use. -->
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- Keep the words of error messages; the app shows them. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- These names would clash with Avalonia's in the shared files. -->
+    <Using Remove="Android.App" />
+    <Using Remove="Android.Widget" />
+    <Using Remove="Android.OS" />
+    <Using Remove="Android.Views" />
+    <Using Remove="Android.Content" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../*.cs" Exclude="../App.axaml.cs;../CommandRunner.cs;../MainWindow.axaml.cs;../Program.cs;../ScreenReader.cs" LinkBase="Shared" />
+    <Compile Include="../Sources/*.cs" LinkBase="Shared/Sources" />
+    <Compile Include="../Desktops/IDesktop.cs" LinkBase="Shared/Desktops" />
+    <Compile Include="../Scheduling/AutoChange.cs;../Scheduling/IScheduler.cs" LinkBase="Shared/Scheduling" />
+    <AvaloniaXaml Include="../App.axaml" Link="App.axaml" />
+    <!-- Never trimmed: the settings, the saved state and the sites' answers are read by reflection. -->
+    <TrimmerRootAssembly Include="Chitra" RootMode="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Android" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+  </ItemGroup>
+</Project>

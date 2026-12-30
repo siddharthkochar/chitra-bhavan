@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sun, mountain and land of Assets/icon.svg, with the land carried on past the edges. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:scaleX="0.080357" android:scaleY="0.080357" android:translateX="12.857" android:translateY="12.857">
+    <path android:fillColor="#FFD98A" android:pathData="M628,290 a88,88 0 1,0 176,0 a88,88 0 1,0 -176,0 Z" />
+    <path android:pathData="M440,300 L40,860 H500 L410,640 L480,520 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="0" android:startY="300" android:endX="0" android:endY="860"
+            android:startColor="#FFF3E6" android:endColor="#FFB59B" />
+      </aapt:attr>
+    </path>
+    <path android:pathData="M440,300 L480,520 L410,640 L500,860 H860 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="0" android:startY="300" android:endX="0" android:endY="860"
+            android:startColor="#8F86D6" android:endColor="#4B4A9C" />
+      </aapt:attr>
+    </path>
+    <path android:fillColor="#101C48"
+        android:pathData="M-200,900 L0,770 C220,660 380,720 540,780 S860,780 1024,640 L1224,520 V1224 H-200 Z" />
+  </group>
+</vector>
